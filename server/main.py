@@ -36,7 +36,12 @@ app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Or specify ["http://localhost:3000"] for more security
+# CORS Configuration - specify allowed origins
+# For production, use environment variable: CORS_ORIGINS="https://example.com,https://app.example.com"
+# For development, you can add localhost origins
+origins = os.getenv("CORS_ORIGINS", "").split(",") if os.getenv("CORS_ORIGINS") else []
+# Example for development (uncomment if needed):
+# origins = ["http://localhost:3000", "http://localhost:5173"]
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
